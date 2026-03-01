@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samia's Proposal to Hassan</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body, html {
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fcd1d1, #ffd9e8, #ffe6f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* Overlay to start music on mobile */
+  #start-overlay {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    z-index: 1000;
+    cursor: pointer;
+  }
+
+  /* Floating hearts */
+  .heart { position:absolute; width:16px; height:16px; background:#ff5e7e; transform:rotate(45deg); animation: float 6s linear infinite; opacity:0.7; }
+  .heart::before,.heart::after{ content:''; position:absolute; width:16px; height:16px; background:#ff5e7e; border-radius:50%; }
+  .heart::before{ top:-8px; left:0; } .heart::after{ left:8px; top:0; }
+  @keyframes float{0%{transform:translateY(0) rotate(45deg); opacity:0.7;}100%{transform:translateY(-700px) rotate(45deg); opacity:0;}}
+
+  /* Sparkles */
+  .sparkle { position:absolute; width:3px; height:3px; background:#fff; border-radius:50%; opacity:0.8; animation:sparkleAnim 3s linear infinite; }
+  @keyframes sparkleAnim{0%{transform:scale(0.5) translateY(0); opacity:1;}50%{transform:scale(1) translateY(-30px); opacity:0.5;}100%{transform:scale(0.5) translateY(0); opacity:1;}}
+
+  /* Proposal box */
+  .proposal-box { background: rgba(255,255,255,0.15); padding:35px 20px; border-radius:25px; backdrop-filter: blur(12px); max-width:90%; animation:fadeIn 1.5s ease forwards; position: relative; z-index: 10; }
+  h1 { font-family:'Great Vibes', cursive; font-size:2.5em; margin-bottom:20px; text-shadow: 2px 2px 10px #ff9bbd; }
+  p { font-size:1em; margin-bottom:20px; opacity:0; animation:paragraphFade 2s forwards; }
+
+  .btn { background:#fff; color:#ff5e7e; border:none; padding:12px 25px; border-radius:50px; font-size:1em; cursor:pointer; margin:10px; transition: transform 0.3s, background 0.3s; }
+  .btn:hover{ transform:scale(1.1); background:#ffe0e6; }
+
+  @keyframes fadeIn{0%{opacity:0; transform:scale(0.5);}100%{opacity:1; transform:scale(1);}}
+  @keyframes paragraphFade{0%{opacity:0; transform:translateY(10px);}100%{opacity:1; transform:translateY(0);}}
+
+  /* Confetti */
+  .confetti{position:fixed;width:8px;height:8px;background-color:pink; z-index:9999; top:0; animation:fall 3s linear forwards;}
+  @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(360deg);opacity:0;}}
+
+  /* Love message */
+  #love-message{display:none; position:absolute; font-family:'Great Vibes', cursive; font-size:2.5em; color:#ff4e91; top:50%; left:50%; transform:translate(-50%,-50%); animation:glow 1.5s ease infinite alternate; z-index:20; line-height:1.4em;}
+  @keyframes glow{0%{text-shadow:0 0 10px #ff4e91,0 0 20px #ff4e91,0 0 30px #ff4e91;}100%{text-shadow:0 0 20px #ff9bbd,0 0 40px #ff9bbd,0 0 60px #ff9bbd;}}
+
+</style>
+</head>
+<body>
+
+<!-- Overlay for mobile touch -->
+<div id="start-overlay">Tap anywhere to start 💖</div>
+
+<div id="hearts"></div>
+<div id="sparkles"></div>
+
+<div class="proposal-box" id="proposal-box">
+  <h1>Hassan 💖</h1>
+  <p style="animation-delay:0.5s;">Every moment with you has been a dream I never want to wake up from.</p>
+  <p style="animation-delay:1.5s;">Your smile lights up my world, and your heart feels like home to me.</p>
+  <p style="animation-delay:2.5s;">Through every laugh, every silence, every shared glance, I've realized one thing…</p>
+  <p style="animation-delay:3.5s;">I can't imagine my life without you in it.</p>
+  <p style="animation-delay:4.5s;">I want to spend the rest of my life with you, making every moment as beautiful as you make my world.</p>
+  <p style="animation-delay:5.5s;">Will you marry me?</p>
+  <button class="btn" onclick="yesClicked()">Yes 💕</button>
+  <button class="btn" onclick="yesClicked()">Yes, of course! 💖</button>
+</div>
+
+<div id="love-message">I LOVE YOU FOREVER 💖<br>Yours, Samia</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2189c0b7d7.mp3?filename=romantic-background-1129.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const overlay = document.getElementById('start-overlay');
+  const music = document.getElementById('music');
+
+  overlay.addEventListener('click', ()=>{
+    music.play();
+    overlay.style.display = 'none';
+  });
+
+  const heartsContainer = document.getElementById('hearts');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.animationDuration=3+Math.random()*5+'s';
+    heartsContainer.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+  setInterval(createHeart,300);
+
+  const sparklesContainer = document.getElementById('sparkles');
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.className='sparkle';
+    sparkle.style.left=Math.random()*window.innerWidth+'px';
+    sparkle.style.top=Math.random()*window.innerHeight+'px';
+    sparklesContainer.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),3000);
+  }
+  setInterval(createSparkle,400);
+
+  function yesClicked() {
+    document.getElementById('proposal-box').style.display='none';
+    const loveMsg = document.getElementById('love-message');
+    loveMsg.style.display='block';
+    for(let i=0;i<200;i++){
+      const confetti=document.createElement('div');
+      confetti.className='confetti';
+      confetti.style.left=Math.random()*window.innerWidth+'px';
+      confetti.style.backgroundColor=`hsl(${Math.random()*360},70%,70%)`;
+      confetti.style.animationDuration=2+Math.random()*3+'s';
+      document.body.appendChild(confetti);
+      setTimeout(()=>confetti.remove(),5000);
+    }
+  }
+</script>
+
+</body>
+</html>
